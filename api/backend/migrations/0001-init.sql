@@ -1,0 +1,22 @@
+-- Postgres schema for cars catalog
+BEGIN;
+
+CREATE TABLE IF NOT EXISTS brands (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS models (
+  id SERIAL PRIMARY KEY,
+  brand_id INTEGER NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
+  name TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS model_years (
+  model_id INTEGER NOT NULL REFERENCES models(id) ON DELETE CASCADE,
+  year INTEGER NOT NULL,
+  PRIMARY KEY (model_id, year)
+);
+
+COMMIT;
