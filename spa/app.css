@@ -1,0 +1,36 @@
+:root{
+  --bg:#f5f6fa;
+  --card:#ffffff;
+  --accent:#0366d6;
+  --muted:#666;
+}
+*{box-sizing:border-box}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  margin:0;
+  padding:24px;
+  color:#111;
+}
+main{max-width:980px;margin:0 auto}
+h1{margin:0 0 18px}
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(10,10,10,0.05);
+  margin-bottom:16px;
+}
+.forms{display:flex;gap:12px;flex-wrap:wrap}
+.forms .card{flex:1 1 300px}
+input,select,button{padding:8px;border-radius:6px;border:1px solid #ddd;margin-right:8px}
+button{background:var(--accent);color:white;border:none;cursor:pointer}
+button[disabled]{opacity:.6;cursor:not-allowed}
+.brand{border-left:4px solid #eee;padding:8px;margin-bottom:8px}
+.model{margin-left:18px;padding:6px}
+.year{display:inline-block;background:#f1f5f9;padding:4px 8px;border-radius:999px;margin:4px 6px 0 0}
+.small-btn{background:transparent;color:var(--accent);border:none;padding:4px;cursor:pointer}
+.small-btn.danger{color:#c22}
+.controls{display:flex;align-items:center;gap:8px}
+#brands-list .empty{color:var(--muted)}
+.inline-actions{float:right}

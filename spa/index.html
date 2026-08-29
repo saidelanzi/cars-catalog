@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestor de Marcas y Modelos de Coches (SPA)</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <main>
+    <h1>Gestor de Marcas, Modelos y Años</h1>
+
+    <section class="forms">
+      <div class="card">
+        <h2>Añadir marca</h2>
+        <form id="brand-form">
+          <input id="brand-name" required placeholder="Nombre de la marca" />
+          <button type="submit">Añadir marca</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Añadir modelo</h2>
+        <form id="model-form">
+          <select id="model-brand-select" required></select>
+          <input id="model-name" required placeholder="Nombre del modelo" />
+          <button type="submit">Añadir modelo</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Añadir año a modelo</h2>
+        <form id="year-form">
+          <select id="year-brand-select" required></select>
+          <select id="year-model-select" required></select>
+          <input id="year-value" type="number" min="1886" max="2100" required placeholder="Año (ej. 2022)" />
+          <button type="submit">Añadir año</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="controls card">
+      <button id="export-btn">Exportar JSON</button>
+      <input type="file" id="import-file" accept=".json" />
+      <button id="clear-btn">Borrar todo</button>
+    </section>
+
+    <section class="list card">
+      <h2>Listado</h2>
+      <div id="brands-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
